@@ -42,7 +42,10 @@ img{max-width:100%;display:block}
 /* Barra superior */
 .barra{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,2.5rem);transition:background .3s}
 .barra.solida{background:rgba(15,43,58,.88);backdrop-filter:blur(12px)}
-.marca{font-family:var(--display);font-size:1.45rem;text-decoration:none;color:var(--leche);letter-spacing:-.01em}
+.marca{color:var(--leche);display:block;line-height:0}
+.marca .logo{height:22px;width:auto}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.logo-hero{width:min(86vw,640px);height:auto;display:block}
 .barra-der{display:flex;gap:.6rem;align-items:center}
 .idioma{display:flex;border:1px solid rgba(237,232,220,.35);border-radius:99px;overflow:hidden}
 .idioma button{border:0;background:none;color:var(--leche);font:600 .82rem var(--texto);padding:.4rem .75rem;cursor:pointer}
@@ -64,11 +67,11 @@ img{max-width:100%;display:block}
 .terraza{position:absolute;left:0;right:0;bottom:0;height:9%;background:#0a1f2a;border-top:3px solid color-mix(in srgb,#7a5a3a calc(100% - var(--t)*100%),#1b2a30)}
 .luces{position:absolute;left:0;right:0;bottom:9%;height:40px;opacity:max(0,(var(--t) - .6) * 3)}
 .luces span{position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 18px 6px rgba(255,200,90,.55)}
-.hero-texto{position:relative;z-index:2;padding:0 clamp(1.25rem,6vw,5rem) 19vh;max-width:880px;color:color-mix(in srgb,#0f2b3a calc(100% - var(--t) * 180%),var(--leche))}
+.hero-texto{position:relative;z-index:2;padding:0 clamp(1.25rem,6vw,5rem) 19vh;max-width:880px;color:color-mix(in srgb,#0f2b3a clamp(0%, calc(100% - (var(--t) - .22) * 900%), 100%),var(--leche))}
 .hero-texto h1{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,13vw,9rem);line-height:.88;letter-spacing:-.03em}
 .hero-texto p{font-size:clamp(1.1rem,2.6vw,1.45rem);max-width:30ch;margin-top:1rem}
 .hero-texto .btn{margin-top:1.5rem}
-.hora{position:absolute;right:clamp(1.25rem,5vw,3rem);top:6.2rem;z-index:2;font-family:var(--display);font-size:clamp(1.4rem,4vw,2.2rem);color:color-mix(in srgb,#0f2b3a calc(100% - var(--t) * 180%),var(--leche));text-align:right;line-height:1.1}
+.hora{position:absolute;right:clamp(1.25rem,5vw,3rem);top:6.2rem;z-index:2;font-family:var(--display);font-size:clamp(1.4rem,4vw,2.2rem);color:color-mix(in srgb,#0f2b3a clamp(0%, calc(100% - (var(--t) - .22) * 900%), 100%),var(--leche));text-align:right;line-height:1.1}
 .hora small{display:block;font-family:var(--texto);font-size:.8rem;opacity:.8}
 .desliza{position:absolute;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:3;font-size:.85rem;color:var(--leche);opacity:calc(1 - var(--t) * 4);display:flex;flex-direction:column;align-items:center;gap:.2rem}
 .desliza::after{content:"";width:2px;height:28px;background:var(--leche);animation:baja 1.6s infinite}
@@ -101,6 +104,19 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem)
 .estrella{font-size:.78rem;font-weight:700;color:var(--noche);background:var(--turquesa);border-radius:4px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:middle}
 .aviso{margin-top:1.75rem;font-size:.88rem;color:#3a2a00;background:#f6d98c;border-radius:10px;padding:.75rem 1rem;max-width:70ch}
 
+/* Fotos recortadas de la carta oficial */
+.foto{background-color:#163a4c;background-repeat:no-repeat;border-radius:14px}
+.plato.con-foto{display:grid;grid-template-columns:64px 1fr;gap:.9rem;align-items:start}
+.plato.con-foto .foto{width:64px;margin-top:.2rem;aspect-ratio:1;border-radius:50%}
+.cocina{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1.25rem,6vw,5rem);padding:0 clamp(1.25rem,6vw,5rem) 1rem;scrollbar-width:thin}
+.cocina figure{flex:none;width:min(78vw,420px);scroll-snap-align:start}
+.cocina .foto{aspect-ratio:1;border-radius:20px}
+.cocina figcaption{font-family:var(--display);font-size:1.35rem;margin-top:.7rem}
+.cocina figcaption small{display:block;font-family:var(--texto);font-size:.9rem;color:rgba(237,232,220,.7)}
+.terraza-video{display:grid;grid-template-columns:1fr minmax(0,400px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:3rem}
+.terraza-video iframe{width:100%;height:640px;border:0;border-radius:18px;background:#fff}
+@media (max-width:820px){.terraza-video{grid-template-columns:1fr}.terraza-video iframe{height:600px}}
+
 /* ── Arma tu ceviche ── */
 .laboratorio{background:linear-gradient(180deg,var(--noche) 0%,#123447 100%);border-top:1px solid rgba(237,232,220,.12);border-bottom:1px solid rgba(237,232,220,.12)}
 .lab-rejilla{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:2.5rem}
@@ -132,7 +148,7 @@ dialog.visor model-viewer{width:100%;height:calc(100% - 64px);--poster-color:tra
 .boton-ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--aji);color:var(--noche);border:0;border-radius:99px;padding:.8rem 1.3rem;font:700 1rem var(--texto)}
 
 /* La carta completa */
-.carrusel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem clamp(1.25rem,6vw,5rem) 1rem;scrollbar-width:thin}
+.carrusel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1.25rem,6vw,5rem);padding:1.5rem clamp(1.25rem,6vw,5rem) 1rem;scrollbar-width:thin}
 .carrusel img{height:min(62vh,520px);width:auto;border-radius:14px;scroll-snap-align:center;flex:none;background:#163a4c}
 
 /* Visítanos */
@@ -157,6 +173,8 @@ footer{text-align:center;font-size:.85rem;color:rgba(237,232,220,.55);padding:0 
   .lab-rejilla,.visita{grid-template-columns:1fr}
   .reservar-mini{display:none}
   .hora{top:5.4rem}
+  .hero-texto{padding-bottom:40vh;padding-bottom:40svh}
+  .cayo{width:46vw;right:4%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -169,7 +187,7 @@ footer{text-align:center;font-size:.85rem;color:rgba(237,232,220,.55);padding:0 
 <div class="muestra"><span lang="es">👀 Página de muestra hecha para <b>Perú Wok San Andrés</b> por IslaWeb.</span><span lang="en">👀 Sample page made for <b>Perú Wok San Andrés</b> by IslaWeb.</span></div>
 
 <header class="barra" id="barra">
-  <a class="marca" href="#inicio">Perú Wok</a>
+  <a class="marca" href="#inicio" aria-label="Perú Wok"><svg class="logo" viewBox="8 202 484 96" fill="currentColor" aria-hidden="true"><path d="M42.76,263.26l-14.04-.28v30.6H10.09v-77.11c0-5.44,4.41-9.84,9.84-9.84h22.77c22.88-.71,35.02,6.13,35.04,28.82.01,15.83-8.87,30.1-34.98,27.82M42.7,222.32h-13.98v24.39h13.98c9.98,0,16.37-1.71,16.37-10.37,0-13.31-6.12-14.03-16.37-14.03"/><path d="M109.9,224.79c22.02,0,31.15,14.88,31.15,35.44,0,1.28-.13,3.12-.38,4.96h-43.42c.96,6.98,2.57,14.9,12.65,14.9,8.54,0,11.09-4.29,13.73-7.41l15.32.05c.76,0,1.32.74,1.09,1.46-4.24,13.57-15.17,21.47-30.13,21.47-20.79,0-31.15-14.74-31.15-35.43s9.62-35.44,31.15-35.44M122.18,253.13c0-3.38-1.5-13.17-12.28-13.16-10.09,0-12.22,8.24-12.86,13.04l25.14.12Z"/><path d="M181.99,245c-9.78,0-18.3-.75-20.22,12.04l-.11,36.61h-18.3v-36.75c0-17.68,13.59-31.48,38.62-30.44v18.54Z"/><path d="M226.93,270.21v-35.47c0-4.66,3.78-8.43,8.43-8.43h9.65v44.02c0,14.73-11.69,25.34-29.25,25.34s-30.39-10.61-30.39-25.34v-42.08c0-1.07.87-1.94,1.94-1.94h14.75c1.07,0,1.94.87,1.94,1.94v41.97c0,6.39,4.07,10.61,11.77,10.61s11.17-4.22,11.17-10.61"/><path d="M293.48,206.62h19.26l12.28,59.77,13.28-53.67c.89-3.58,4.1-6.1,7.79-6.1h12.46l-23.74,87.02h-18.76l-12.84-63.41-13.38,63.41h-17.87l-25.14-87.02h19.47l14.11,59.62,13.07-59.62Z"/><path d="M413.1,259.98c-1.14-24.41-12.27-34.82-32.38-34.82-18.82,0-30.37,11.6-30.37,34.82,0,21.39,9.4,35.67,30.37,35.67,11.78,0,20.97-5.1,26.5-13.19.52-.75,1.02-1.54,1.46-2.36,2.11-3.74,3.5-7.98,4.12-12.59.29-2.23.4-4.56.32-6.96,0-.18,0-.39-.02-.57M380.71,280.67c-8.62,0-12.84-10.54-12.84-20.25,0-11.28,4.22-19.98,12.84-19.98s14.55,7.56,14.55,19.98c0,11.4-5.8,20.25-14.55,20.25"/><path d="M216.55,220.89h-7.2l7.58-13.47c1.07-1.9,3.09-3.05,5.26-3.01l11.41-.07-14.29,15.35c-.71.77-1.72,1.2-2.77,1.2"/><path d="M414.8,271.96l39.39-45.65h21.83l-23.75,26.29,23.53,41.05h-22.03s-11.99-23.48-14.87-26.5c-.52-.54-1.01-.91-1.48-1.14-1.85-.91-3.99.63-3.98,2.69l.12,24.95h-18.74v-21.68Z"/><path d="M414.81,258.59v5.19c0,.48.6.7.91.34l17.53-19.99.28-7.07-18.73,21.53Z"/><path d="M414.81,243.93v6.39c0,.67.83.98,1.27.47l17.46-19.92v-7.78s-18.73,20.83-18.73,20.83Z"/><path d="M414.39,238.22l-.14-31.6h10.66c3.51,0,6.2,1.48,7.58,4.81.89,2.13,1.02,5.06-.48,6.81l-17.62,19.97Z"/><path d="M485.12,219.07c.97,0,1.81.23,2.53.7.72.47,1.27,1.08,1.67,1.83.39.76.59,1.59.59,2.5s-.2,1.72-.59,2.49c-.39.77-.95,1.38-1.67,1.85-.72.47-1.56.7-2.53.7s-1.76-.22-2.5-.65c-.74-.43-1.32-1.03-1.74-1.8-.42-.77-.64-1.63-.64-2.58s.21-1.77.62-2.53c.41-.76.99-1.36,1.73-1.82.74-.45,1.58-.68,2.53-.68ZM485.09,219.98c-.87,0-1.59.2-2.17.61-.58.4-1.01.92-1.29,1.55-.28.63-.42,1.28-.42,1.97,0,.75.17,1.43.5,2.05.33.62.8,1.12,1.39,1.5.6.38,1.27.58,2.02.58,1.23,0,2.17-.4,2.8-1.21.64-.81.95-1.77.95-2.88,0-.75-.16-1.43-.47-2.06-.31-.63-.75-1.13-1.32-1.52-.57-.38-1.23-.58-2-.58ZM484.15,226.56h-.91v-5.09h1.94c.55,0,.99.12,1.35.36.35.24.53.61.53,1.09,0,.32-.11.59-.32.8-.21.21-.4.35-.56.41.16.04.32.16.48.36.16.2.24.53.24.97,0,.14,0,.3.02.48,0,.18.03.38.05.61h-.91c-.04-.16-.07-.33-.09-.51-.02-.18-.03-.36-.03-.55,0-.34-.05-.6-.15-.77-.1-.17-.34-.26-.73-.26h-.91v2.09ZM484.15,222.16v1.58h.97c.26,0,.49-.05.68-.15.19-.1.29-.31.29-.64,0-.22-.06-.41-.18-.56-.12-.15-.37-.23-.76-.23h-1Z"/></svg></a>
   <div class="barra-der">
     <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-set="es">ES</button><button type="button" data-set="en">EN</button></div>
     <a class="reservar-mini wa" href="#" target="_blank" rel="noopener"><span lang="es">Reservar</span><span lang="en">Book</span></a>
@@ -188,7 +206,7 @@ footer{text-align:center;font-size:.85rem;color:rgba(237,232,220,.55);padding:0 
     <div class="terraza" aria-hidden="true"></div>
     <p class="hora" aria-hidden="true"><span id="reloj">12:00 m.</span><small lang="es">en la terraza</small><small lang="en">on the terrace</small></p>
     <div class="hero-texto">
-      <h1>Perú Wok</h1>
+      <h1><span class="oculto">Perú Wok</span><svg class="logo-hero" viewBox="8 202 484 96" fill="currentColor" aria-hidden="true"><path d="M42.76,263.26l-14.04-.28v30.6H10.09v-77.11c0-5.44,4.41-9.84,9.84-9.84h22.77c22.88-.71,35.02,6.13,35.04,28.82.01,15.83-8.87,30.1-34.98,27.82M42.7,222.32h-13.98v24.39h13.98c9.98,0,16.37-1.71,16.37-10.37,0-13.31-6.12-14.03-16.37-14.03"/><path d="M109.9,224.79c22.02,0,31.15,14.88,31.15,35.44,0,1.28-.13,3.12-.38,4.96h-43.42c.96,6.98,2.57,14.9,12.65,14.9,8.54,0,11.09-4.29,13.73-7.41l15.32.05c.76,0,1.32.74,1.09,1.46-4.24,13.57-15.17,21.47-30.13,21.47-20.79,0-31.15-14.74-31.15-35.43s9.62-35.44,31.15-35.44M122.18,253.13c0-3.38-1.5-13.17-12.28-13.16-10.09,0-12.22,8.24-12.86,13.04l25.14.12Z"/><path d="M181.99,245c-9.78,0-18.3-.75-20.22,12.04l-.11,36.61h-18.3v-36.75c0-17.68,13.59-31.48,38.62-30.44v18.54Z"/><path d="M226.93,270.21v-35.47c0-4.66,3.78-8.43,8.43-8.43h9.65v44.02c0,14.73-11.69,25.34-29.25,25.34s-30.39-10.61-30.39-25.34v-42.08c0-1.07.87-1.94,1.94-1.94h14.75c1.07,0,1.94.87,1.94,1.94v41.97c0,6.39,4.07,10.61,11.77,10.61s11.17-4.22,11.17-10.61"/><path d="M293.48,206.62h19.26l12.28,59.77,13.28-53.67c.89-3.58,4.1-6.1,7.79-6.1h12.46l-23.74,87.02h-18.76l-12.84-63.41-13.38,63.41h-17.87l-25.14-87.02h19.47l14.11,59.62,13.07-59.62Z"/><path d="M413.1,259.98c-1.14-24.41-12.27-34.82-32.38-34.82-18.82,0-30.37,11.6-30.37,34.82,0,21.39,9.4,35.67,30.37,35.67,11.78,0,20.97-5.1,26.5-13.19.52-.75,1.02-1.54,1.46-2.36,2.11-3.74,3.5-7.98,4.12-12.59.29-2.23.4-4.56.32-6.96,0-.18,0-.39-.02-.57M380.71,280.67c-8.62,0-12.84-10.54-12.84-20.25,0-11.28,4.22-19.98,12.84-19.98s14.55,7.56,14.55,19.98c0,11.4-5.8,20.25-14.55,20.25"/><path d="M216.55,220.89h-7.2l7.58-13.47c1.07-1.9,3.09-3.05,5.26-3.01l11.41-.07-14.29,15.35c-.71.77-1.72,1.2-2.77,1.2"/><path d="M414.8,271.96l39.39-45.65h21.83l-23.75,26.29,23.53,41.05h-22.03s-11.99-23.48-14.87-26.5c-.52-.54-1.01-.91-1.48-1.14-1.85-.91-3.99.63-3.98,2.69l.12,24.95h-18.74v-21.68Z"/><path d="M414.81,258.59v5.19c0,.48.6.7.91.34l17.53-19.99.28-7.07-18.73,21.53Z"/><path d="M414.81,243.93v6.39c0,.67.83.98,1.27.47l17.46-19.92v-7.78s-18.73,20.83-18.73,20.83Z"/><path d="M414.39,238.22l-.14-31.6h10.66c3.51,0,6.2,1.48,7.58,4.81.89,2.13,1.02,5.06-.48,6.81l-17.62,19.97Z"/><path d="M485.12,219.07c.97,0,1.81.23,2.53.7.72.47,1.27,1.08,1.67,1.83.39.76.59,1.59.59,2.5s-.2,1.72-.59,2.49c-.39.77-.95,1.38-1.67,1.85-.72.47-1.56.7-2.53.7s-1.76-.22-2.5-.65c-.74-.43-1.32-1.03-1.74-1.8-.42-.77-.64-1.63-.64-2.58s.21-1.77.62-2.53c.41-.76.99-1.36,1.73-1.82.74-.45,1.58-.68,2.53-.68ZM485.09,219.98c-.87,0-1.59.2-2.17.61-.58.4-1.01.92-1.29,1.55-.28.63-.42,1.28-.42,1.97,0,.75.17,1.43.5,2.05.33.62.8,1.12,1.39,1.5.6.38,1.27.58,2.02.58,1.23,0,2.17-.4,2.8-1.21.64-.81.95-1.77.95-2.88,0-.75-.16-1.43-.47-2.06-.31-.63-.75-1.13-1.32-1.52-.57-.38-1.23-.58-2-.58ZM484.15,226.56h-.91v-5.09h1.94c.55,0,.99.12,1.35.36.35.24.53.61.53,1.09,0,.32-.11.59-.32.8-.21.21-.4.35-.56.41.16.04.32.16.48.36.16.2.24.53.24.97,0,.14,0,.3.02.48,0,.18.03.38.05.61h-.91c-.04-.16-.07-.33-.09-.51-.02-.18-.03-.36-.03-.55,0-.34-.05-.6-.15-.77-.1-.17-.34-.26-.73-.26h-.91v2.09ZM484.15,222.16v1.58h.97c.26,0,.49-.05.68-.15.19-.1.29-.31.29-.64,0-.22-.06-.41-.18-.56-.12-.15-.37-.23-.76-.23h-1Z"/></svg></h1>
       <p lang="es">Cocina peruana nikkei con la mesa sobre el agua, frente a Johnny Cay.</p>
       <p lang="en">Peruvian Nikkei cooking with your table right over the water, facing Johnny Cay.</p>
       <a class="btn btn-wa wa" href="#" target="_blank" rel="noopener"><span lang="es">Reservar mesa</span><span lang="en">Book a table</span></a>
@@ -207,11 +225,21 @@ footer{text-align:center;font-size:.85rem;color:rgba(237,232,220,.55);padding:0 
       <p lang="es">de calificación en Google, con 4.687 reseñas de personas que ya comieron aquí.</p>
       <p lang="en">rating on Google, from 4,687 reviews by people who have eaten here.</p>
     </div>
-    <div class="citas">
+    <div class="terraza-video">
+    <div class="citas" style="grid-template-columns:1fr;margin-top:0">
       <figure class="cita"><q>The ocean is literally right there next to your table.</q><cite>Myriam L., Google</cite></figure>
       <figure class="cita"><q>The ceviche… by far the tastiest and most authentic in San Andrés.</q><cite>Bondtrails, Google</cite></figure>
       <figure class="cita"><q>Dinner on the terrace looking out at the sea, exactly what you dream of on an island vacation.</q><cite>Gustavo B., Google</cite></figure>
     </div>
+    <iframe src="https://www.instagram.com/reel/Dgpju6VOhGb/embed" title="Reel de Perú Wok en San Andrés" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+    </div>
+  </section>
+
+  <section id="cocina" aria-label="Platos">
+    <div class="bloque" style="padding-bottom:1.5rem">
+      <h2><span lang="es">Así llega a la mesa</span><span lang="en">This is how it reaches your table</span></h2>
+    </div>
+    <div class="cocina" id="cocina-fotos"></div>
   </section>
 
   <section class="bloque" id="carta">
@@ -293,30 +321,34 @@ var TEL = '573113052347';
 var CARTA = [
   { id:'ceviches', es:'Ceviches', en:'Ceviches', platos:[
     { n:'Ceviche mango aguacate', es:'Pescado marinado al instante con camarón, mango y aguacate.', en:'Fish marinated to order with shrimp, mango and avocado.', p:'46.900', fav:true },
-    { n:'Ceviche de pescado', es:'Pescado blanco en limón con cebolla morada, cilantro, choclo, cancha y camote.', en:'White fish in lime with red onion, cilantro, corn, cancha and sweet potato.', p:'44.900' },
+    { f:[7,.245,.55,.23], n:'Ceviche de pescado', es:'Pescado blanco en limón con cebolla morada, cilantro, choclo, cancha y camote.', en:'White fish in lime with red onion, cilantro, corn, cancha and sweet potato.', p:'44.900' },
     { n:'Ceviche mixto', es:'Pescado, camarón, pota y calamar en leche de tigre con ají.', en:'Fish, shrimp, squid and calamari in leche de tigre with chili.', p:'53.900' },
     { n:'Ceviche Perúwok', es:'Mezcla de mariscos con crema de ají y un toque de causa limeña.', en:'Seafood mix with chili cream and a touch of causa limeña.', p:'55.900' },
+    { f:[7,.75,.86,.2], n:'Tropical nikkei', es:'Pescado en limón con piña fresca y camarones.', en:'Fish cured in lime with fresh pineapple and shrimp.', p:'44.900' },
     { n:'Piqueo cevichero', es:'Cuatro ceviches en una bandeja para compartir.', en:'Four ceviches on one platter to share.', p:'98.900' },
-    { n:'Cazuela peruana', es:'Sopa cremosa de mariscos con jengibre, servida con arroz blanco.', en:'Creamy seafood soup with ginger, served with white rice.', p:'55.900' }
+    { f:[7,.855,.325,.2], n:'Cazuela peruana', es:'Sopa cremosa de mariscos con jengibre, servida con arroz blanco.', en:'Creamy seafood soup with ginger, served with white rice.', p:'55.900' }
   ]},
   { id:'wok', es:'Del wok', en:'Off the wok', platos:[
-    { n:'Lomo saltado', es:'Lomo al wok con cebolla, tomate y salsa de soya, con papas y arroz.', en:'Wok-tossed beef with onion, tomato and soy, with fries and rice.', p:'67.900', fav:true },
+    { f:[8,.16,.5,.32], n:'Lomo saltado', es:'Lomo al wok con cebolla, tomate y salsa de soya, con papas y arroz.', en:'Wok-tossed beef with onion, tomato and soy, with fries and rice.', p:'67.900', fav:true },
     { n:'Pollo saltado', es:'El clásico saltado, con pollo.', en:'The classic saltado, with chicken.', p:'45.900' },
     { n:'Saltado Perúwok', es:'Camarones, pollo y solomito al wok con vegetales.', en:'Shrimp, chicken and sirloin wok-tossed with vegetables.', p:'53.900' },
     { n:'Jalea peruana', es:'Pescado y mariscos crocantes con yuca y salsa tártara.', en:'Crispy fish and seafood with cassava and tartar sauce.', p:'65.900' },
-    { n:'Churrasco', es:'Corte jugoso a la parrilla con chimichurri.', en:'Juicy grilled steak with chimichurri.', p:'89.900' }
+    { f:[8,.81,.715,.3], n:'Churrasco', es:'Corte jugoso a la parrilla con chimichurri.', en:'Juicy grilled steak with chimichurri.', p:'89.900' }
   ]},
   { id:'nikkei', es:'Nikkei', en:'Nikkei', platos:[
-    { n:'Tiradito de atún fresco', es:'Atún marinado en sake con mayonesa japonesa y furikake.', en:'Tuna marinated in sake with Japanese mayo and furikake.', p:'59.900', fav:true },
+    { f:[6,.8,.46,.38], n:'Solomito nikkei', es:'Finas láminas de solomito con sazón nikkei.', en:'Thin slices of beef tenderloin with Nikkei seasoning.', p:'59.900' },
+    { f:[6,.15,.28,.2], n:'Tiradito de atún fresco', es:'Atún marinado en sake con mayonesa japonesa y furikake.', en:'Tuna marinated in sake with Japanese mayo and furikake.', p:'59.900', fav:true },
     { n:'Salmón nikkei al olivo', es:'Láminas de salmón sobre crema de aceituna.', en:'Thin salmon slices over olive cream.', p:'39.900' },
-    { n:'Causa pulpo anticuchero', es:'Causa de papa amarilla con pulpo en salsa anticuchera.', en:'Yellow potato causa with octopus in anticucho sauce.', p:'79.900' },
+    { f:[5,.18,.43,.34], n:'Causa pulpo anticuchero', es:'Causa de papa amarilla con pulpo en salsa anticuchera.', en:'Yellow potato causa with octopus in anticucho sauce.', p:'79.900' },
     { n:'Causa camarón crocante', es:'Causa con camarones en panko y salsa huancaína.', en:'Causa with panko shrimp and huancaína sauce.', p:'59.900' }
   ]},
   { id:'entradas', es:'Para empezar', en:'Starters', platos:[
-    { n:'Wontón de camarones', es:'Empanaditas orientales rellenas de camarón, con agridulce y ponzu.', en:'Shrimp wontons with sweet-and-sour and ponzu.', p:'48.900' },
-    { n:'Crispy ebi', es:'Camarones en tempura sobre yuca y chips de plátano.', en:'Tempura shrimp over cassava and plantain chips.', p:'59.900' },
-    { n:'Yucas andinas', es:'Yucas doradas con salsa huancaína.', en:'Golden cassava with huancaína sauce.', p:'25.900' },
-    { n:'Edamames', es:'Al vapor con aceite de sésamo, limón y ajonjolí.', en:'Steamed with sesame oil, lime and toasted sesame.', p:'29.900' }
+    { f:[4,.22,.28,.42], n:'Wontón de camarones', es:'Empanaditas orientales rellenas de camarón, con agridulce y ponzu.', en:'Shrimp wontons with sweet-and-sour and ponzu.', p:'48.900' },
+    { f:[4,.68,.42,.6], n:'Crispy ebi', es:'Camarones en tempura sobre yuca y chips de plátano.', en:'Tempura shrimp over cassava and plantain chips.', p:'59.900' },
+    { f:[3,.21,.38,.4], n:'Explosión dinamita', es:'Bocados crocantes con salsa dinamita.', en:'Crispy bites with dynamite sauce.', p:'33.900' },
+    { f:[3,.84,.52,.34], n:'Piqueo Perúwok', es:'Yucas, papas criollas y chips de plátano con huancaína y tártara.', en:'Cassava, baby potatoes and plantain chips with huancaína and tartar sauce.', p:'29.900' },
+    { f:[3,.17,.68,.24], n:'Yucas andinas', es:'Yucas doradas con salsa huancaína.', en:'Golden cassava with huancaína sauce.', p:'25.900' },
+    { f:[3,.52,.56,.2], n:'Edamames', es:'Al vapor con aceite de sésamo, limón y ajonjolí.', en:'Steamed with sesame oil, lime and toasted sesame.', p:'29.900' }
   ]}
 ];
 var CARTA_IMGS = ['01-9e9a65b8','03-d0f303cd','04-c8c49948','05-fb86710d','06-780ee37b','07-c2e827ee','08-2c0a7eb1','09-ef300280','10-bad5d57a','11-7059e560','12-f4bcb30f'].map(function(s){
@@ -331,7 +363,7 @@ function ponerIdioma(l){
   lang = l; html.dataset.lang = l; html.lang = l;
   try { localStorage.setItem('idioma', l); } catch(e){}
   document.querySelectorAll('a.wa').forEach(function(a){ a.href = wa(l==='es' ? 'Hola, vi su página web y quiero reservar una mesa para ___ personas el ___ a las ___.' : 'Hi! I saw your website and would like to book a table for ___ people on ___ at ___.'); });
-  pintarCarta(); pintarHorario(); if (window.actualizarPlato) window.actualizarPlato();
+  pintarCarta(); pintarCocina(); pintarHorario(); if (window.actualizarPlato) window.actualizarPlato();
 }
 document.querySelectorAll('.idioma button').forEach(function(b){ b.onclick = function(){ ponerIdioma(b.dataset.set); }; });
 
@@ -342,11 +374,31 @@ function pintarCarta(){
     return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===categoria)+'">'+c[lang]+'</button>'; }).join('');
   var cat = CARTA.filter(function(c){ return c.id===categoria; })[0];
   document.getElementById('platos').innerHTML = cat.platos.map(function(p){
-    return '<article class="plato"><div class="plato-fila"><h3>'+p.n+(p.fav?'<span class="estrella">'+(lang==='es'?'Favorito':'Favorite')+'</span>':'')+'</h3><span class="guia"></span><span class="precio">$'+p.p+'</span></div><p>'+p[lang]+'</p></article>';
+    return '<article class="plato'+(p.f?' con-foto':'')+'">'+(p.f?'<div class="foto" role="img" aria-label="'+p.n+'" style="'+foto(p.f)+'"></div>':'')+'<div><div class="plato-fila"><h3>'+p.n+(p.fav?'<span class="estrella">'+(lang==='es'?'Favorito':'Favorite')+'</span>':'')+'</h3><span class="guia"></span><span class="precio">$'+p.p+'</span></div><p>'+p[lang]+'</p></div></article>';
   }).join('');
 }
 document.getElementById('categorias').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b){ categoria = b.dataset.cat; pintarCarta(); } });
 document.getElementById('carrusel').innerHTML = CARTA_IMGS.map(function(src, i){ return '<img loading="lazy" src="'+src+'" alt="Carta Perú Wok, página '+(i+1)+'" width="827" height="635">'; }).join('');
+
+/* ── Fotos: recorte de la carta oficial [página, centro x, centro y, ancho] ── */
+var PAG = {3:'03-d0f303cd',4:'04-c8c49948',5:'05-fb86710d',6:'06-780ee37b',7:'07-c2e827ee',8:'08-2c0a7eb1'};
+function foto(f){
+  var src = 'https://gia38.com/wp-content/themes/yootheme/cache/'+PAG[f[0]].split('-')[1].slice(0,2)+'/peruwok-'+PAG[f[0]]+'.png';
+  var w = f[3], h = w * 1654 / 1270, x0 = f[1] - w/2, y0 = Math.min(Math.max(f[2] - h/2, 0), 1 - h);
+  return 'background-image:url('+src+');background-size:'+(100/w).toFixed(2)+'% auto;background-position:'+(x0/(1-w)*100).toFixed(2)+'% '+(y0/(1-h)*100).toFixed(2)+'%';
+}
+var COCINA = [
+  { f:[4,.7,.43,.42], n:'Crispy ebi', es:'Camarón en tempura sobre yuca', en:'Tempura shrimp over cassava' },
+  { f:[7,.245,.55,.23], n:'Ceviche de pescado', es:'Con camote, choclo y cancha', en:'With sweet potato, corn and cancha' },
+  { f:[5,.18,.43,.34], n:'Pulpo anticuchero', es:'Causa limeña con pulpo', en:'Causa with grilled octopus' },
+  { f:[8,.16,.5,.32], n:'Lomo saltado', es:'Al wok, con papas y arroz', en:'Wok-tossed, with fries and rice' },
+  { f:[6,.8,.46,.38], n:'Solomito nikkei', es:'Láminas de solomito', en:'Thin-sliced tenderloin' },
+  { f:[3,.84,.52,.34], n:'Piqueo Perúwok', es:'Para compartir', en:'To share' }
+];
+function pintarCocina(){
+  document.getElementById('cocina-fotos').innerHTML = COCINA.map(function(c){
+    return '<figure><div class="foto" role="img" aria-label="'+c.n+'" style="'+foto(c.f)+'"></div><figcaption>'+c.n+'<small>'+c[lang]+'</small></figcaption></figure>'; }).join('');
+}
 
 /* ── Horario ── */
 function pintarHorario(){
