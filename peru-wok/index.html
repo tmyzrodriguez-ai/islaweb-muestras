@@ -365,6 +365,7 @@ function alScroll(){
   html.style.setProperty('--t', t.toFixed(3));
   var minutos = Math.round((12 + t * 8.5) * 60 / 15) * 15, h = Math.floor(minutos / 60), m = minutos % 60;
   reloj.textContent = (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0') + (h >= 12 && (h > 12 || m > 0) ? ' p. m.' : ' m.');
+  var franja = document.querySelector('.muestra'); barra.style.top = franja ? Math.max(0, franja.offsetHeight - scrollY) + 'px' : '0';
   barra.classList.toggle('solida', scrollY > largo * .95);
   flotante.classList.toggle('ver', scrollY > innerHeight * .8);
 }
