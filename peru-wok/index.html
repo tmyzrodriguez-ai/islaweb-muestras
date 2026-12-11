@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perú Wok San Andrés · Cocina peruana nikkei frente al mar</title>
+<meta name="description" content="Ceviches, wok y cocina nikkei con la mesa sobre el agua, frente a Johnny Cay. Perú Wok, Spratt Bight, San Andrés islas. Reservas por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2b3a">
+<meta property="og:title" content="Perú Wok San Andrés">
+<meta property="og:description" content="Cocina peruana nikkei frente al mar de San Andrés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Perú Wok San Andrés","servesCuisine":["Peruana","Nikkei"],"telephone":"+573113052347","address":{"@type":"PostalAddress","streetAddress":"Cl. 1 #1a-2 a #168, Spratt Bight","addressLocality":"San Andrés","addressRegion":"San Andrés y Providencia","addressCountry":"CO"},"geo":{"@type":"GeoCoordinates","latitude":12.5827225,"longitude":-81.6887953},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.6,"reviewCount":4687},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"12:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"12:00","closes":"24:00"}],"sameAs":["https://www.instagram.com/peruwok/","https://www.tiktok.com/@peruwokrestaurante"]}</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --noche:#0f2b3a;      /* el mar de noche, cuando se cena en la terraza */
+  --noche-2:#163a4c;
+  --aji:#f2b33d;        /* ají amarillo */
+  --leche:#ede8dc;      /* leche de tigre */
+  --rocoto:#d2432b;
+  --turquesa:#2fb7b0;   /* el agua frente a Johnny Cay */
+  --wa:#25d366;
+  --display:"Gloock",Georgia,serif;
+  --texto:"Figtree",system-ui,sans-serif;
+  --t:0;                /* avance del atardecer: 0 mediodía → 1 noche */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);background:var(--noche);color:var(--leche);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+[data-lang="es"] [lang="en"],[data-lang="en"] [lang="es"]{display:none}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--aji);outline-offset:3px;border-radius:6px}
+
+/* Franja de muestra */
+.muestra{position:relative;z-index:30;background:#000;color:#fff;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.muestra b{color:var(--aji)}
+
+/* Barra superior */
+.barra{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,2.5rem);transition:background .3s}
+.barra.solida{background:rgba(15,43,58,.88);backdrop-filter:blur(12px)}
+.marca{font-family:var(--display);font-size:1.45rem;text-decoration:none;color:var(--leche);letter-spacing:-.01em}
+.barra-der{display:flex;gap:.6rem;align-items:center}
+.idioma{display:flex;border:1px solid rgba(237,232,220,.35);border-radius:99px;overflow:hidden}
+.idioma button{border:0;background:none;color:var(--leche);font:600 .82rem var(--texto);padding:.4rem .75rem;cursor:pointer}
+[data-lang="es"] .idioma [data-set="es"],[data-lang="en"] .idioma [data-set="en"]{background:var(--leche);color:var(--noche)}
+.reservar-mini{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:.5rem .95rem;border-radius:99px}
+
+/* ── El momento: del mediodía a la noche frente a Johnny Cay ── */
+.atardecer{position:relative;height:230vh}
+.escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:end start}
+.cielo{position:absolute;inset:0;background:linear-gradient(180deg,#58c9e0 0%,#a7e3e6 55%,#e9f3df 70%)}
+.cielo-tarde{position:absolute;inset:0;background:linear-gradient(180deg,#3b4a7a 0%,#c8603a 48%,#f2b33d 68%);opacity:calc(min(1, var(--t) * 2.2) - max(0, (var(--t) - .55) * 2.2))}
+.cielo-noche{position:absolute;inset:0;background:linear-gradient(180deg,#07141d 0%,#0f2b3a 60%,#163a4c 70%);opacity:max(0, (var(--t) - .45) * 1.9)}
+.estrellas{position:absolute;inset:0 0 40% 0;opacity:max(0,(var(--t) - .7) * 3);background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 32%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 47% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 26%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 81% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 35%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 38% 44%,#fff 50%,transparent 51%)}
+.sol{position:absolute;left:62%;width:min(26vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff7d6 0%,#ffd36b 55%,#f2b33d 100%);box-shadow:0 0 80px 20px rgba(255,200,90,.45);top:calc(12% + var(--t) * 62%);transform:translateX(-50%)}
+.luna{position:absolute;left:22%;top:14%;width:44px;aspect-ratio:1;border-radius:50%;box-shadow:inset -10px -4px 0 0 #f4eed8;opacity:max(0,(var(--t) - .75) * 4)}
+.mar{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,color-mix(in srgb,var(--turquesa) calc(100% - var(--t) * 100%),#0b2230) 0%,color-mix(in srgb,#1d8fa0 calc(100% - var(--t) * 100%),#081a24) 100%)}
+.mar::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 2px,transparent 2px 22px);mask-image:linear-gradient(180deg,#000,transparent)}
+.cayo{position:absolute;right:6%;bottom:33.6%;width:min(40vw,340px);color:color-mix(in srgb,#2c6b3f calc(100% - var(--t) * 100%),#06121a)}
+.terraza{position:absolute;left:0;right:0;bottom:0;height:9%;background:#0a1f2a;border-top:3px solid color-mix(in srgb,#7a5a3a calc(100% - var(--t)*100%),#1b2a30)}
+.luces{position:absolute;left:0;right:0;bottom:9%;height:40px;opacity:max(0,(var(--t) - .6) * 3)}
+.luces span{position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 18px 6px rgba(255,200,90,.55)}
+.hero-texto{position:relative;z-index:2;padding:0 clamp(1.25rem,6vw,5rem) 19vh;max-width:880px;color:color-mix(in srgb,#0f2b3a calc(100% - var(--t) * 180%),var(--leche))}
+.hero-texto h1{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,13vw,9rem);line-height:.88;letter-spacing:-.03em}
+.hero-texto p{font-size:clamp(1.1rem,2.6vw,1.45rem);max-width:30ch;margin-top:1rem}
+.hero-texto .btn{margin-top:1.5rem}
+.hora{position:absolute;right:clamp(1.25rem,5vw,3rem);top:6.2rem;z-index:2;font-family:var(--display);font-size:clamp(1.4rem,4vw,2.2rem);color:color-mix(in srgb,#0f2b3a calc(100% - var(--t) * 180%),var(--leche));text-align:right;line-height:1.1}
+.hora small{display:block;font-family:var(--texto);font-size:.8rem;opacity:.8}
+.desliza{position:absolute;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:3;font-size:.85rem;color:var(--leche);opacity:calc(1 - var(--t) * 4);display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.desliza::after{content:"";width:2px;height:28px;background:var(--leche);animation:baja 1.6s infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── Contenido ── */
+.bloque{padding:clamp(4rem,10vw,7.5rem) clamp(1.25rem,6vw,5rem);max-width:1180px;margin:0 auto}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1;letter-spacing:-.02em;max-width:16ch}
+.intro{font-size:1.15rem;max-width:56ch;margin-top:1.25rem;color:rgba(237,232,220,.86)}
+
+.calificacion{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:3rem;align-items:flex-end}
+.nota-grande{font-family:var(--display);font-size:clamp(4rem,12vw,7rem);line-height:.8;color:var(--aji)}
+.nota-grande + p{max-width:22ch;color:rgba(237,232,220,.8)}
+.citas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem 3rem;margin-top:3.5rem}
+.cita{border-left:2px solid var(--turquesa);padding-left:1.1rem}
+.cita q{font-family:var(--display);font-size:1.3rem;line-height:1.3;quotes:"“" "”"}
+.cita cite{display:block;font-style:normal;font-size:.88rem;margin-top:.6rem;color:rgba(237,232,220,.65)}
+
+/* La carta como carta: nombre, puntos guía, precio */
+.categorias{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.5rem 0 1.5rem}
+.categorias button{background:none;border:1px solid rgba(237,232,220,.3);color:var(--leche);font:600 .95rem var(--texto);padding:.55rem 1.1rem;border-radius:99px;cursor:pointer}
+.categorias button[aria-pressed="true"]{background:var(--aji);border-color:var(--aji);color:var(--noche)}
+.platos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:.3rem 4rem}
+.plato{padding:1.1rem 0;border-bottom:1px dashed rgba(237,232,220,.22)}
+.plato-fila{display:flex;align-items:baseline;gap:.6rem}
+.plato h3{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.15}
+.plato .guia{flex:1;border-bottom:2px dotted rgba(237,232,220,.35);transform:translateY(-.3rem);min-width:1.5rem}
+.plato .precio{font-weight:700;color:var(--aji);white-space:nowrap}
+.plato p{color:rgba(237,232,220,.75);font-size:.98rem;margin-top:.25rem;max-width:52ch}
+.estrella{font-size:.78rem;font-weight:700;color:var(--noche);background:var(--turquesa);border-radius:4px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:middle}
+.aviso{margin-top:1.75rem;font-size:.88rem;color:#3a2a00;background:#f6d98c;border-radius:10px;padding:.75rem 1rem;max-width:70ch}
+
+/* ── Arma tu ceviche ── */
+.laboratorio{background:linear-gradient(180deg,var(--noche) 0%,#123447 100%);border-top:1px solid rgba(237,232,220,.12);border-bottom:1px solid rgba(237,232,220,.12)}
+.lab-rejilla{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:2.5rem}
+.lienzo{position:relative;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#21536a 0%,#123447 62%);touch-action:none}
+.lienzo canvas{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:50%;cursor:grab}
+.lienzo .cargando{position:absolute;inset:0;display:grid;place-items:center;color:rgba(237,232,220,.6);font-size:.95rem}
+.lienzo .girar{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:.8rem;color:rgba(237,232,220,.6);white-space:nowrap}
+.ingredientes{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.25rem 0 1.5rem}
+.ing{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(237,232,220,.3);background:none;color:var(--leche);font:600 .95rem var(--texto);padding:.55rem .95rem .55rem .6rem;border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s}
+.ing i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.ing[aria-pressed="true"]{background:rgba(237,232,220,.12);border-color:var(--leche)}
+.ing[aria-pressed="false"]{opacity:.55}
+.ing[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.mi-plato{font-family:var(--display);font-size:1.35rem;line-height:1.3;min-height:3.4em}
+.botones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;box-shadow:0 8px 24px rgba(0,0,0,.18);align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:14px;padding:.95rem 1.4rem;font:700 1rem var(--texto);text-decoration:none;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-aji{background:var(--aji);color:var(--noche)}
+.btn-linea{background:none;color:var(--leche);border:1px solid rgba(237,232,220,.4)}
+.btn svg{width:20px;height:20px}
+.ar-nota{font-size:.85rem;color:rgba(237,232,220,.65);margin-top:.9rem;max-width:44ch}
+
+/* Visor AR (model-viewer) */
+dialog.visor{margin:auto;border:0;padding:0;width:min(92vw,560px);height:min(86vh,640px);border-radius:24px;background:#123447;color:var(--leche);overflow:hidden}
+dialog.visor::backdrop{background:rgba(3,10,14,.75)}
+dialog.visor model-viewer{width:100%;height:calc(100% - 64px);--poster-color:transparent}
+.visor-pie{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;gap:.5rem;font-size:.85rem}
+.visor-pie button{background:none;border:1px solid rgba(237,232,220,.4);color:var(--leche);border-radius:10px;padding:.5rem .9rem;font:600 .9rem var(--texto);cursor:pointer}
+.boton-ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--aji);color:var(--noche);border:0;border-radius:99px;padding:.8rem 1.3rem;font:700 1rem var(--texto)}
+
+/* La carta completa */
+.carrusel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem clamp(1.25rem,6vw,5rem) 1rem;scrollbar-width:thin}
+.carrusel img{height:min(62vh,520px);width:auto;border-radius:14px;scroll-snap-align:center;flex:none;background:#163a4c}
+
+/* Visítanos */
+.visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start}
+.horario{width:100%;border-collapse:collapse}
+.horario th,.horario td{text-align:left;padding:.7rem 0;border-bottom:1px solid rgba(237,232,220,.15);font-weight:500}
+.horario td{text-align:right;color:rgba(237,232,220,.8)}
+.horario tr.hoy th,.horario tr.hoy td{color:var(--aji);font-weight:700}
+.mapa{width:100%;aspect-ratio:4/3;border:0;border-radius:18px;filter:saturate(.85)}
+.direccion{margin-top:1rem;color:rgba(237,232,220,.8)}
+.redes{display:flex;gap:1rem;margin-top:1.25rem;font-weight:600}
+
+.cierre{text-align:center;padding-bottom:9rem}
+.cierre h2{margin:0 auto;max-width:14ch}
+.cierre .botones{justify-content:center}
+footer{text-align:center;font-size:.85rem;color:rgba(237,232,220,.55);padding:0 1rem 7rem}
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+.flotante.ver{opacity:1;transform:none;pointer-events:auto}
+.flotante svg{width:32px;height:32px}
+
+@media (max-width:820px){
+  .lab-rejilla,.visita{grid-template-columns:1fr}
+  .reservar-mini{display:none}
+  .hora{top:5.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .desliza::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="muestra"><span lang="es">👀 Página de muestra hecha para <b>Perú Wok San Andrés</b> por IslaWeb.</span><span lang="en">👀 Sample page made for <b>Perú Wok San Andrés</b> by IslaWeb.</span></div>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio">Perú Wok</a>
+  <div class="barra-der">
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-set="es">ES</button><button type="button" data-set="en">EN</button></div>
+    <a class="reservar-mini wa" href="#" target="_blank" rel="noopener"><span lang="es">Reservar</span><span lang="en">Book</span></a>
+  </div>
+</header>
+
+<!-- El atardecer: el fondo pasa del almuerzo con vista a Johnny Cay a la cena en la terraza -->
+<section class="atardecer" id="inicio" aria-label="Perú Wok San Andrés">
+  <div class="escena">
+    <div class="cielo"></div><div class="cielo-tarde"></div><div class="cielo-noche"></div>
+    <div class="estrellas"></div><div class="luna"></div>
+    <div class="sol" aria-hidden="true"></div>
+    <div class="mar" aria-hidden="true"></div>
+    <svg class="cayo" viewBox="0 0 360 90" aria-hidden="true"><path fill="currentColor" d="M0 90 C40 70 90 62 150 60 C210 58 270 66 360 90 Z"/><g fill="currentColor"><path d="M120 62 q2-28 6-40 q-1 14 -2 40z"/><path d="M126 22 q-18-6 -30 4 q14-3 30-4z M126 22 q16-8 30 0 q-15-2-30 0z M126 22 q-10 8-14 20 q6-11 14-20z M126 22 q12 6 16 18 q-7-10-16-18z"/><path d="M190 60 q1-22 5-32 q-1 12 -1 32z"/><path d="M195 28 q-15-5 -25 3 q12-2 25-3z M195 28 q14-6 26 1 q-13-2-26-1z M195 28 q-8 7-12 16 q5-9 12-16z"/><path d="M232 64 q1-16 4-24 q-1 9 -1 24z"/><path d="M236 40 q-11-4 -19 2 q9-1 19-2z M236 40 q10-5 19 1 q-10-1-19-1z"/></g></svg>
+    <div class="luces" aria-hidden="true"><span style="left:8%"></span><span style="left:24%"></span><span style="left:41%"></span><span style="left:58%"></span><span style="left:75%"></span><span style="left:91%"></span></div>
+    <div class="terraza" aria-hidden="true"></div>
+    <p class="hora" aria-hidden="true"><span id="reloj">12:00 m.</span><small lang="es">en la terraza</small><small lang="en">on the terrace</small></p>
+    <div class="hero-texto">
+      <h1>Perú Wok</h1>
+      <p lang="es">Cocina peruana nikkei con la mesa sobre el agua, frente a Johnny Cay.</p>
+      <p lang="en">Peruvian Nikkei cooking with your table right over the water, facing Johnny Cay.</p>
+      <a class="btn btn-wa wa" href="#" target="_blank" rel="noopener"><span lang="es">Reservar mesa</span><span lang="en">Book a table</span></a>
+    </div>
+    <div class="desliza" aria-hidden="true"><span lang="es">Desliza</span><span lang="en">Scroll</span></div>
+  </div>
+</section>
+
+<main>
+  <section class="bloque" id="experiencia">
+    <h2><span lang="es">Del almuerzo con el mar turquesa a la cena bajo las luces</span><span lang="en">From lunch by the turquoise sea to dinner under the lights</span></h2>
+    <p class="intro" lang="es">Estamos en Spratt Bight, a pasos de la playa principal. La terraza queda pegada al agua, así que el mar está literalmente al lado de su mesa. Abrimos todos los días desde el mediodía, y la carta también está en inglés.</p>
+    <p class="intro" lang="en">We are on Spratt Bight, steps from the main beach. The terrace sits right on the water, so the sea is literally next to your table. We open every day from noon, and an English menu is available.</p>
+    <div class="calificacion">
+      <div class="nota-grande">4,6</div>
+      <p lang="es">de calificación en Google, con 4.687 reseñas de personas que ya comieron aquí.</p>
+      <p lang="en">rating on Google, from 4,687 reviews by people who have eaten here.</p>
+    </div>
+    <div class="citas">
+      <figure class="cita"><q>The ocean is literally right there next to your table.</q><cite>Myriam L., Google</cite></figure>
+      <figure class="cita"><q>The ceviche… by far the tastiest and most authentic in San Andrés.</q><cite>Bondtrails, Google</cite></figure>
+      <figure class="cita"><q>Dinner on the terrace looking out at the sea, exactly what you dream of on an island vacation.</q><cite>Gustavo B., Google</cite></figure>
+    </div>
+  </section>
+
+  <section class="bloque" id="carta">
+    <h2><span lang="es">La carta</span><span lang="en">The menu</span></h2>
+    <p class="intro" lang="es">Ceviches recién marinados, causas, cortes nikkei y todo lo que sale del wok.</p>
+    <p class="intro" lang="en">Freshly marinated ceviches, causas, Nikkei cuts and everything off the wok.</p>
+    <div class="categorias" role="group" aria-label="Categorías" id="categorias"></div>
+    <div class="platos" id="platos" aria-live="polite"></div>
+    <p class="aviso" lang="es">Muestra hecha con la carta publicada por la marca. Platos y precios por confirmar con la sede de San Andrés.</p>
+    <p class="aviso" lang="en">Sample built from the brand's published menu. Dishes and prices to be confirmed with the San Andrés location.</p>
+  </section>
+
+  <section class="laboratorio" id="arma">
+    <div class="bloque">
+      <h2><span lang="es">Arma tu ceviche y míralo en tu mesa</span><span lang="en">Build your ceviche and see it on your table</span></h2>
+      <p class="intro" lang="es">Quita o agrega ingredientes, gira el plato con el dedo y, desde el celular, ponlo sobre la mesa con la cámara antes de pedirlo.</p>
+      <p class="intro" lang="en">Add or remove ingredients, spin the dish with your finger and, on your phone, place it on the table with your camera before ordering.</p>
+      <div class="lab-rejilla">
+        <div class="lienzo" id="lienzo">
+          <div class="cargando" id="cargando"><span lang="es">Preparando el plato…</span><span lang="en">Plating…</span></div>
+          <div class="girar" aria-hidden="true"><span lang="es">Arrastra para girar</span><span lang="en">Drag to rotate</span></div>
+        </div>
+        <div>
+          <div class="ingredientes" id="ingredientes" role="group" aria-label="Ingredientes"></div>
+          <p class="mi-plato" id="mi-plato" aria-live="polite"></p>
+          <div class="botones">
+            <button class="btn btn-aji" type="button" id="ver-ar"><span lang="es">Ver en mi mesa</span><span lang="en">See it on my table</span></button>
+            <a class="btn btn-wa wa-plato" href="#" target="_blank" rel="noopener"><span lang="es">Pedir este ceviche</span><span lang="en">Order this ceviche</span></a>
+          </div>
+          <p class="ar-nota" lang="es">La cámara funciona en celulares recientes (iPhone con Safari o Android con Chrome). En el computador se ve en 3D.</p>
+          <p class="ar-nota" lang="en">The camera view works on recent phones (iPhone with Safari or Android with Chrome). On a computer you'll see it in 3D.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta-completa">
+    <div class="bloque" style="padding-bottom:0">
+      <h2><span lang="es">Hojee la carta completa</span><span lang="en">Browse the full menu</span></h2>
+    </div>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Carta completa"></div>
+  </section>
+
+  <section class="bloque" id="visita">
+    <h2><span lang="es">Venga a la terraza</span><span lang="en">Come to the terrace</span></h2>
+    <div class="visita">
+      <div>
+        <table class="horario" id="horario"></table>
+        <p class="direccion">Cl. 1 #1a-2 a #168, Spratt Bight · San Andrés islas</p>
+        <div class="redes"><a href="https://www.instagram.com/peruwok/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@peruwokrestaurante" target="_blank" rel="noopener">TikTok</a><a href="https://www.google.com/maps/search/?api=1&query=Per%C3%BA%20Wok%20San%20Andr%C3%A9s&query_place_id=ChIJS6TjHVWvBY8RWAMASkaGfLM" target="_blank" rel="noopener"><span lang="es">Cómo llegar</span><span lang="en">Directions</span></a></div>
+      </div>
+      <iframe class="mapa" title="Mapa de Perú Wok San Andrés" loading="lazy" src="https://maps.google.com/maps?q=12.5827225,-81.6887953&z=17&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="bloque cierre">
+    <h2><span lang="es">¿Le guardamos una mesa junto al agua?</span><span lang="en">Shall we save you a table by the water?</span></h2>
+    <div class="botones">
+      <a class="btn btn-wa wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span lang="es">Reservar por WhatsApp</span><span lang="en">Book on WhatsApp</span></a>
+      <a class="btn btn-linea" href="tel:+573113052347"><span lang="es">Llamar</span><span lang="en">Call</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>© Perú Wok San Andrés · <span lang="es">Página hecha por</span><span lang="en">Website by</span> IslaWeb</footer>
+
+<a class="flotante wa" id="flotante" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<dialog class="visor" id="visor">
+  <model-viewer id="modelo" camera-controls auto-rotate shadow-intensity="1" ar ar-modes="webxr quick-look" ar-scale="fixed" alt="Ceviche en 3D">
+    <button slot="ar-button" class="boton-ar"><span lang="es">📷 Ponerlo en mi mesa</span><span lang="en">📷 Place it on my table</span></button>
+  </model-viewer>
+  <div class="visor-pie"><span id="visor-texto"></span><button type="button" id="cerrar-visor"><span lang="es">Cerrar</span><span lang="en">Close</span></button></div>
+</dialog>
+
+<script>
+/* ── Datos ── */
+var TEL = '573113052347';
+var CARTA = [
+  { id:'ceviches', es:'Ceviches', en:'Ceviches', platos:[
+    { n:'Ceviche mango aguacate', es:'Pescado marinado al instante con camarón, mango y aguacate.', en:'Fish marinated to order with shrimp, mango and avocado.', p:'46.900', fav:true },
+    { n:'Ceviche de pescado', es:'Pescado blanco en limón con cebolla morada, cilantro, choclo, cancha y camote.', en:'White fish in lime with red onion, cilantro, corn, cancha and sweet potato.', p:'44.900' },
+    { n:'Ceviche mixto', es:'Pescado, camarón, pota y calamar en leche de tigre con ají.', en:'Fish, shrimp, squid and calamari in leche de tigre with chili.', p:'53.900' },
+    { n:'Ceviche Perúwok', es:'Mezcla de mariscos con crema de ají y un toque de causa limeña.', en:'Seafood mix with chili cream and a touch of causa limeña.', p:'55.900' },
+    { n:'Piqueo cevichero', es:'Cuatro ceviches en una bandeja para compartir.', en:'Four ceviches on one platter to share.', p:'98.900' },
+    { n:'Cazuela peruana', es:'Sopa cremosa de mariscos con jengibre, servida con arroz blanco.', en:'Creamy seafood soup with ginger, served with white rice.', p:'55.900' }
+  ]},
+  { id:'wok', es:'Del wok', en:'Off the wok', platos:[
+    { n:'Lomo saltado', es:'Lomo al wok con cebolla, tomate y salsa de soya, con papas y arroz.', en:'Wok-tossed beef with onion, tomato and soy, with fries and rice.', p:'67.900', fav:true },
+    { n:'Pollo saltado', es:'El clásico saltado, con pollo.', en:'The classic saltado, with chicken.', p:'45.900' },
+    { n:'Saltado Perúwok', es:'Camarones, pollo y solomito al wok con vegetales.', en:'Shrimp, chicken and sirloin wok-tossed with vegetables.', p:'53.900' },
+    { n:'Jalea peruana', es:'Pescado y mariscos crocantes con yuca y salsa tártara.', en:'Crispy fish and seafood with cassava and tartar sauce.', p:'65.900' },
+    { n:'Churrasco', es:'Corte jugoso a la parrilla con chimichurri.', en:'Juicy grilled steak with chimichurri.', p:'89.900' }
+  ]},
+  { id:'nikkei', es:'Nikkei', en:'Nikkei', platos:[
+    { n:'Tiradito de atún fresco', es:'Atún marinado en sake con mayonesa japonesa y furikake.', en:'Tuna marinated in sake with Japanese mayo and furikake.', p:'59.900', fav:true },
+    { n:'Salmón nikkei al olivo', es:'Láminas de salmón sobre crema de aceituna.', en:'Thin salmon slices over olive cream.', p:'39.900' },
+    { n:'Causa pulpo anticuchero', es:'Causa de papa amarilla con pulpo en salsa anticuchera.', en:'Yellow potato causa with octopus in anticucho sauce.', p:'79.900' },
+    { n:'Causa camarón crocante', es:'Causa con camarones en panko y salsa huancaína.', en:'Causa with panko shrimp and huancaína sauce.', p:'59.900' }
+  ]},
+  { id:'entradas', es:'Para empezar', en:'Starters', platos:[
+    { n:'Wontón de camarones', es:'Empanaditas orientales rellenas de camarón, con agridulce y ponzu.', en:'Shrimp wontons with sweet-and-sour and ponzu.', p:'48.900' },
+    { n:'Crispy ebi', es:'Camarones en tempura sobre yuca y chips de plátano.', en:'Tempura shrimp over cassava and plantain chips.', p:'59.900' },
+    { n:'Yucas andinas', es:'Yucas doradas con salsa huancaína.', en:'Golden cassava with huancaína sauce.', p:'25.900' },
+    { n:'Edamames', es:'Al vapor con aceite de sésamo, limón y ajonjolí.', en:'Steamed with sesame oil, lime and toasted sesame.', p:'29.900' }
+  ]}
+];
+var CARTA_IMGS = ['01-9e9a65b8','03-d0f303cd','04-c8c49948','05-fb86710d','06-780ee37b','07-c2e827ee','08-2c0a7eb1','09-ef300280','10-bad5d57a','11-7059e560','12-f4bcb30f'].map(function(s){
+  var c = s.split('-')[1].slice(0,2); return 'https://gia38.com/wp-content/themes/yootheme/cache/'+c+'/peruwok-'+s+'.png';
+});
+var HORARIO = [['Lunes','Monday','12:00 m. – 11:00 p. m.'],['Martes','Tuesday','12:00 m. – 11:00 p. m.'],['Miércoles','Wednesday','12:00 m. – 11:00 p. m.'],['Jueves','Thursday','12:00 m. – 11:00 p. m.'],['Viernes','Friday','12:00 m. – 12:00 a. m.'],['Sábado','Saturday','12:00 m. – 12:00 a. m.'],['Domingo','Sunday','12:00 m. – 12:00 a. m.']];
+
+/* ── Idioma ── */
+var html = document.documentElement, lang = 'es';
+function wa(msg){ return 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg); }
+function ponerIdioma(l){
+  lang = l; html.dataset.lang = l; html.lang = l;
+  try { localStorage.setItem('idioma', l); } catch(e){}
+  document.querySelectorAll('a.wa').forEach(function(a){ a.href = wa(l==='es' ? 'Hola, vi su página web y quiero reservar una mesa para ___ personas el ___ a las ___.' : 'Hi! I saw your website and would like to book a table for ___ people on ___ at ___.'); });
+  pintarCarta(); pintarHorario(); if (window.actualizarPlato) window.actualizarPlato();
+}
+document.querySelectorAll('.idioma button').forEach(function(b){ b.onclick = function(){ ponerIdioma(b.dataset.set); }; });
+
+/* ── Carta ── */
+var categoria = 'ceviches';
+function pintarCarta(){
+  document.getElementById('categorias').innerHTML = CARTA.map(function(c){
+    return '<button type="button" data-cat="'+c.id+'" aria-pressed="'+(c.id===categoria)+'">'+c[lang]+'</button>'; }).join('');
+  var cat = CARTA.filter(function(c){ return c.id===categoria; })[0];
+  document.getElementById('platos').innerHTML = cat.platos.map(function(p){
+    return '<article class="plato"><div class="plato-fila"><h3>'+p.n+(p.fav?'<span class="estrella">'+(lang==='es'?'Favorito':'Favorite')+'</span>':'')+'</h3><span class="guia"></span><span class="precio">$'+p.p+'</span></div><p>'+p[lang]+'</p></article>';
+  }).join('');
+}
+document.getElementById('categorias').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b){ categoria = b.dataset.cat; pintarCarta(); } });
+document.getElementById('carrusel').innerHTML = CARTA_IMGS.map(function(src, i){ return '<img loading="lazy" src="'+src+'" alt="Carta Perú Wok, página '+(i+1)+'" width="827" height="635">'; }).join('');
+
+/* ── Horario ── */
+function pintarHorario(){
+  var hoy = (new Date().getDay() + 6) % 7;
+  document.getElementById('horario').innerHTML = HORARIO.map(function(d, i){
+    return '<tr'+(i===hoy?' class="hoy"':'')+'><th>'+(lang==='es'?d[0]:d[1])+(i===hoy?(lang==='es'?' (hoy)':' (today)'):'')+'</th><td>'+(lang==='es'?d[2]:d[2].replace('m.','pm').replace(/ p\. m\./g,' pm').replace(/ a\. m\./g,' am'))+'</td></tr>';
+  }).join('');
+}
+
+/* ── El atardecer al hacer scroll ── */
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var seccion = document.querySelector('.atardecer'), barra = document.getElementById('barra'), flotante = document.getElementById('flotante'), reloj = document.getElementById('reloj');
+function alScroll(){
+  var largo = seccion.offsetHeight - innerHeight;
+  var t = reduce ? 0 : Math.min(1, Math.max(0, scrollY / largo));
+  html.style.setProperty('--t', t.toFixed(3));
+  var minutos = Math.round((12 + t * 8.5) * 60 / 15) * 15, h = Math.floor(minutos / 60), m = minutos % 60;
+  reloj.textContent = (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0') + (h >= 12 && (h > 12 || m > 0) ? ' p. m.' : ' m.');
+  barra.classList.toggle('solida', scrollY > largo * .95);
+  flotante.classList.toggle('ver', scrollY > innerHeight * .8);
+}
+addEventListener('scroll', alScroll, { passive:true }); addEventListener('resize', alScroll);
+
+var guardado = null; try { guardado = localStorage.getItem('idioma'); } catch(e){}
+ponerIdioma(guardado || ((navigator.language||'es').slice(0,2)==='es' ? 'es' : 'en'));
+alScroll();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+const contenedor = document.getElementById('lienzo');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+contenedor.prepend(renderer.domElement);
+
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(32, 1, .1, 50);
+camara.position.set(0, 3.6, 4.3);
+const controles = new OrbitControls(camara, renderer.domElement);
+controles.target.set(0, .35, 0);
+controles.enableDamping = true; controles.enablePan = false; controles.enableZoom = false;
+controles.minPolarAngle = .35; controles.maxPolarAngle = 1.2;
+controles.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controles.autoRotateSpeed = 1.1;
+
+escena.add(new THREE.HemisphereLight(0xfff4e0, 0x123447, 1.4));
+const sol = new THREE.DirectionalLight(0xffe2b0, 2.6); sol.position.set(3, 6, 2); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); escena.add(sol);
+const contra = new THREE.DirectionalLight(0x7fd6ff, 1.2); contra.position.set(-4, 3, -3); escena.add(contra);
+
+// números pseudoaleatorios fijos para que el plato siempre quede igual
+let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+const enPlato = (radio = .78) => { const a = azar() * Math.PI * 2, r = Math.sqrt(azar()) * radio; return [Math.cos(a) * r, Math.sin(a) * r]; };
+
+const plato = new THREE.Group(); escena.add(plato);
+
+// Bowl de cerámica
+const perfil = [[0,0],[.55,0],[.62,.04],[.8,.14],[1.05,.36],[1.25,.62],[1.32,.7],[1.28,.72],[1.2,.66],[1.0,.42],[.78,.24],[.55,.15],[0,.14]].map(([x,y]) => new THREE.Vector2(x, y));
+const bowl = new THREE.Mesh(new THREE.LatheGeometry(perfil, 96), new THREE.MeshStandardMaterial({ color:0x1d4a5c, roughness:.35, metalness:.05, side:THREE.DoubleSide }));
+bowl.castShadow = bowl.receiveShadow = true; plato.add(bowl);
+const borde = new THREE.Mesh(new THREE.TorusGeometry(1.3, .025, 12, 120), new THREE.MeshStandardMaterial({ color:0xf2b33d, roughness:.3, metalness:.6 }));
+borde.rotation.x = Math.PI / 2; borde.position.y = .71; plato.add(borde);
+
+// Leche de tigre
+const leche = new THREE.Mesh(new THREE.CircleGeometry(1.0, 64), new THREE.MeshStandardMaterial({ color:0xe9d9a6, roughness:.12, transparent:true, opacity:.94 }));
+leche.rotation.x = -Math.PI / 2; leche.position.y = .4; plato.add(leche);
+
+const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness:.55, ...extra });
+const INGREDIENTES = [
+  { id:'pescado', es:'Pescado', en:'Fish', color:'#f4efe6', fijo:true, crear(g){ const geo = new RoundedBoxGeometry(.24,.16,.2,3,.05), m = mat(0xf6f1e7,{roughness:.35}); for(let i=0;i<16;i++){ const [x,z]=enPlato(.62); const p=new THREE.Mesh(geo,m); p.position.set(x,.46,z); p.rotation.set(azar()*.6,azar()*3,azar()*.6); p.castShadow=true; g.add(p);} } },
+  { id:'cebolla', es:'Cebolla morada', en:'Red onion', color:'#9b3d7f', crear(g){ const m = mat(0xa84a8a,{roughness:.3}); for(let i=0;i<12;i++){ const [x,z]=enPlato(.7); const p=new THREE.Mesh(new THREE.TorusGeometry(.13+azar()*.08,.018,8,32,Math.PI*(1+azar()*.6)),m); p.position.set(x,.56+azar()*.06,z); p.rotation.set(-Math.PI/2+azar()*.5,0,azar()*6); g.add(p);} } },
+  { id:'camaron', es:'Camarón', en:'Shrimp', color:'#f08a5d', crear(g){ const m = mat(0xf2875a,{roughness:.4}); for(let i=0;i<5;i++){ const [x,z]=enPlato(.6); const p=new THREE.Mesh(new THREE.TorusGeometry(.13,.06,10,24,Math.PI*1.4),m); p.position.set(x,.56,z); p.rotation.set(-Math.PI/2,0,azar()*6); p.castShadow=true; g.add(p);} } },
+  { id:'mango', es:'Mango', en:'Mango', color:'#f5a623', crear(g){ const geo=new RoundedBoxGeometry(.15,.15,.15,2,.03), m=mat(0xf7a928,{roughness:.3}); for(let i=0;i<9;i++){ const [x,z]=enPlato(.7); const p=new THREE.Mesh(geo,m); p.position.set(x,.52,z); p.rotation.set(azar(),azar(),azar()); g.add(p);} } },
+  { id:'aguacate', es:'Aguacate', en:'Avocado', color:'#8fbf4d', crear(g){ const geo=new RoundedBoxGeometry(.16,.13,.16,2,.03), m=mat(0x9cc957,{roughness:.45}); for(let i=0;i<8;i++){ const [x,z]=enPlato(.7); const p=new THREE.Mesh(geo,m); p.position.set(x,.52,z); p.rotation.set(azar(),azar(),azar()); g.add(p);} } },
+  { id:'choclo', es:'Choclo', en:'Corn', color:'#f3d36b', crear(g){ const m=mat(0xf4d66e); const geo=new THREE.SphereGeometry(.05,10,8); for(let k=0;k<2;k++){ const [x,z]=enPlato(.55); for(let i=0;i<10;i++){ const p=new THREE.Mesh(geo,m); p.scale.set(1,.8,1); p.position.set(x+(azar()-.5)*.25,.5+azar()*.05,z+(azar()-.5)*.25); g.add(p);} } } },
+  { id:'cancha', es:'Cancha', en:'Toasted corn', color:'#c9862f', crear(g){ const m=mat(0xc98a36,{roughness:.7}); const geo=new THREE.SphereGeometry(.06,10,8); for(let i=0;i<12;i++){ const [x,z]=enPlato(.75); const p=new THREE.Mesh(geo,m); p.scale.set(1,.7,1.3); p.position.set(x,.53,z); p.rotation.y=azar()*3; g.add(p);} } },
+  { id:'camote', es:'Camote', en:'Sweet potato', color:'#e8762c', crear(g){ const m=mat(0xea7a2f,{roughness:.5}); for(let i=0;i<3;i++){ const a=i*2.1+.4; const p=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.08,28),m); p.position.set(Math.cos(a)*.75,.55,Math.sin(a)*.75); p.rotation.set(.5,0,.3); p.castShadow=true; g.add(p);} } },
+  { id:'cilantro', es:'Cilantro', en:'Cilantro', color:'#3f8f3a', crear(g){ const m=mat(0x3c9a3c,{side:THREE.DoubleSide,roughness:.6}); const forma=new THREE.Shape(); forma.moveTo(0,0); forma.quadraticCurveTo(.07,.06,0,.14); forma.quadraticCurveTo(-.07,.06,0,0); const geo=new THREE.ShapeGeometry(forma); for(let i=0;i<14;i++){ const [x,z]=enPlato(.7); const p=new THREE.Mesh(geo,m); p.position.set(x,.62,z); p.rotation.set(-Math.PI/2+azar()*.6,0,azar()*6); g.add(p);} } },
+  { id:'aji', es:'Ají limo', en:'Limo chili', color:'#d2432b', crear(g){ const m=mat(0xd63b25,{roughness:.3}); for(let i=0;i<7;i++){ const [x,z]=enPlato(.65); const p=new THREE.Mesh(new THREE.TorusGeometry(.05,.016,8,20),m); p.position.set(x,.6,z); p.rotation.set(-Math.PI/2+azar(),0,0); g.add(p);} } },
+];
+const NO_POR_DEFECTO = ['camaron','mango','aguacate'];
+const grupos = {};
+INGREDIENTES.forEach(ing => { const g = new THREE.Group(); g.name = ing.id; ing.crear(g); plato.add(g); grupos[ing.id] = g; g.userData.on = !NO_POR_DEFECTO.includes(ing.id); g.userData.v = g.userData.on ? 1 : 0; g.visible = g.userData.on; });
+
+// Botones de ingredientes
+const cont = document.getElementById('ingredientes');
+const lang = () => document.documentElement.dataset.lang;
+function pintarIngredientes(){
+  cont.innerHTML = INGREDIENTES.map(i => `<button type="button" class="ing" data-id="${i.id}" aria-pressed="${grupos[i.id].userData.on}" ${i.fijo?'disabled':''} style="--c:${i.color}"><i></i>${i[lang()]}</button>`).join('');
+}
+function nombrePlato(){
+  const on = INGREDIENTES.filter(i => grupos[i.id].userData.on && !i.fijo).map(i => i[lang()].toLowerCase());
+  const base = lang()==='es' ? 'Ceviche de pescado' : 'Fish ceviche';
+  if (!on.length) return base + (lang()==='es' ? ', solo en leche de tigre.' : ', just in leche de tigre.');
+  const y = lang()==='es' ? ' y ' : ' and ';
+  return base + (lang()==='es' ? ' con ' : ' with ') + (on.length > 1 ? on.slice(0,-1).join(', ') + y + on.at(-1) : on[0]) + '.';
+}
+window.actualizarPlato = () => {
+  pintarIngredientes();
+  document.getElementById('mi-plato').textContent = nombrePlato();
+  const quitaL = INGREDIENTES.filter(i => !grupos[i.id].userData.on).map(i => i[lang()].toLowerCase());
+  const ni = lang()==='es' ? ' ni ' : ' or ';
+  const quita = quitaL.length ? [quitaL.length > 1 ? quitaL.slice(0,-1).join(', ') + ni + quitaL.at(-1) : quitaL[0]] : [];
+  const msg = lang()==='es'
+    ? `Hola, vi su página web y quiero pedir: ${nombrePlato()}${quita.length ? ' Sin ' + quita.join(', ') + '.' : ''}`
+    : `Hi! I saw your website and I'd like to order: ${nombrePlato()}${quita.length ? ' No ' + quita.join(', ') + '.' : ''}`;
+  document.querySelector('.wa-plato').href = 'https://wa.me/573113052347?text=' + encodeURIComponent(msg);
+};
+cont.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const g = grupos[b.dataset.id]; g.userData.on = !g.userData.on; if (g.userData.on) g.visible = true;
+  controles.autoRotate = false; window.actualizarPlato();
+});
+window.actualizarPlato();
+
+// Tamaño y render
+function ajustar(){ const s = contenedor.clientWidth; renderer.setSize(s, s, false); camara.aspect = 1; camara.updateProjectionMatrix(); }
+new ResizeObserver(ajustar).observe(contenedor); ajustar();
+document.getElementById('cargando').remove();
+const reloj = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(reloj.getDelta(), .05);
+  for (const id in grupos) {
+    const g = grupos[id], meta = g.userData.on ? 1 : 0;
+    g.userData.v += (meta - g.userData.v) * Math.min(1, dt * 9);
+    const v = g.userData.v;
+    g.scale.setScalar(Math.max(.001, v)); g.position.y = (1 - v) * .9;
+    if (!g.userData.on && v < .02) g.visible = false;
+  }
+  controles.update(); renderer.render(escena, camara);
+});
+
+// Ver en mi mesa: exporta el plato tal cual quedó y lo abre en el visor con AR (tamaño real ~26 cm)
+const visor = document.getElementById('visor'), modelo = document.getElementById('modelo');
+let urlModelo = null, cargandoVisor = null;
+document.getElementById('ver-ar').addEventListener('click', async () => {
+  if (!customElements.get('model-viewer')) {
+    cargandoVisor ??= import('https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js');
+    await cargandoVisor;
+  }
+  const copia = plato.clone(true);
+  copia.traverse(o => { if (o.isGroup && o.name && !grupos[o.name]?.userData.on) o.visible = false; });
+  copia.children.forEach(o => { if (o.isGroup && grupos[o.name]) { o.scale.setScalar(grupos[o.name].userData.on ? 1 : .001); o.position.y = 0; } });
+  copia.children = copia.children.filter(o => !(o.isGroup && grupos[o.name] && !grupos[o.name].userData.on));
+  copia.scale.setScalar(.1);
+  const raiz = new THREE.Scene(); raiz.add(copia);
+  const glb = await new GLTFExporter().parseAsync(raiz, { binary:true });
+  if (urlModelo) URL.revokeObjectURL(urlModelo);
+  urlModelo = URL.createObjectURL(new Blob([glb], { type:'model/gltf-binary' }));
+  modelo.src = urlModelo;
+  document.getElementById('visor-texto').textContent = nombrePlato();
+  visor.showModal();
+});
+document.getElementById('cerrar-visor').addEventListener('click', () => visor.close());
+</script>
+</body>
+</html>
